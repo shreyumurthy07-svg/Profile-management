@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHREYASH — Computer Science Student &amp; Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of SHREYASH, a 3rd-year Computer Science and Engineering student at PESITM, Shivamogga. Explore projects, resume, skills, and contact details."
+    />
+    <meta name="author" content="SHREYASH" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#090C15" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F7FC" media="(prefers-color-scheme: light)" />
+
+    <!-- OpenGraph Social Metadata -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="SHREYASH." />
+    <meta property="og:title" content="SHREYASH — Computer Science Student &amp; Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of SHREYASH, a 3rd-year Computer Science and Engineering student at PESITM, Shivamogga. Explore projects, resume, skills, and contact details."
+    />
+
+    <!-- Twitter / X Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHREYASH — Computer Science Student &amp; Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of SHREYASH, a 3rd-year Computer Science and Engineering student at PESITM, Shivamogga. Explore projects, resume, skills, and contact details."
+    />
+
+    <!-- Fonts: Outfit (display), Plus Jakarta Sans (body), JetBrains Mono (data/code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind + Custom Styles -->
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "name": "SHREYASH — Computer Science Student & Developer",
+        "description": "Personal portfolio showcasing projects, education, resume, skills, and contact information for SHREYASH.",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "SHREYASH",
+          "jobTitle": "Computer Science & Engineering Student",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "PESITM, Shivamogga"
+          },
+          "email": "mailto:shreyumurthy07@gmail.com",
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Shivamogga, Karnataka, India"
+          },
+          "knowsAbout": [
+            "C",
+            "C++",
+            "Python",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "DSA",
+            "MySQL",
+            "Web Development",
+            "Problem Solving"
+          ]
+        }
+      }
+    </script>
+
+    <!-- Zero-flash theme initialization (defaults to dark to match signature reference) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sm_theme_preference');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5F7FC] text-[#0F172A] dark:bg-[#090C15] dark:text-[#F1F5F9] antialiased selection:bg-[#78B9FF] selection:text-[#090C15]">
+    <div class="relative min-h-screen flex flex-col text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200">
+      <!-- Animated Space Starfield Canvas -->
+      <canvas
+        id="space-starfield"
+        aria-hidden="true"
+        data-testid="space-starfield"
+        class="fixed inset-0 w-full h-full pointer-events-none z-0"
+      ></canvas>
+
+      <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- Mobile-only compact top header -->
+        <header class="md:hidden sticky top-0 z-40 border-b border-slate-200/70 dark:border-white/10 bg-white/80 dark:bg-[#050812]/70 backdrop-blur-md">
+          <div class="px-5 h-16 flex items-center justify-between gap-4">
+            <a
+              href="#home"
+              class="font-display text-lg font-extrabold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF] rounded"
+            >
+              <span class="brand-wordmark">SHREYASH</span><span class="text-blue-600 dark:text-[#78B9FF]">.</span>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="mobile-edit-profile-btn"
+                type="button"
+                aria-label="Edit profile and projects"
+                class="h-9 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-[#2C3A5C] bg-blue-50/80 dark:bg-[#131C32] text-xs font-semibold text-blue-700 dark:text-[#7BB8FF] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+                <span>Edit</span>
+              </button>
+
+              <button
+                id="mobile-theme-toggle"
+                type="button"
+                aria-label="Switch to light mode"
+                aria-pressed="true"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-[#232B40] bg-white dark:bg-[#111625] text-slate-700 dark:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+              >
+                <svg class="icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg class="icon-moon w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </button>
+
+              <button
+                id="mobile-menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-[#232B40] bg-white dark:bg-[#111625] text-slate-700 dark:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+              >
+                <svg class="icon-menu w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" x2="20" y1="12" y2="12"></line>
+                  <line x1="4" x2="20" y1="6" y2="6"></line>
+                  <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+                <svg class="icon-x w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            class="hidden border-t border-slate-200 dark:border-white/10 bg-[#F5F7FC] dark:bg-[#090C15] px-5 py-4 space-y-1"
+          >
+            <a href="#home" data-section="home" class="mobile-nav-link is-active flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>Home</span>
+            </a>
+            <a href="#about" data-section="about" class="mobile-nav-link flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>About</span>
+            </a>
+            <a href="#education" data-section="education" class="mobile-nav-link flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              <span>Education</span>
+            </a>
+            <a href="#skills" data-section="skills" class="mobile-nav-link flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              <span>Skills</span>
+            </a>
+            <a href="#projects" data-section="projects" class="mobile-nav-link flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><path d="M18 19c-2.8 0-5-2.2-5-5v8"/><circle cx="20" cy="19" r="2"/></svg>
+              <span>Projects</span>
+            </a>
+            <a href="#contact" data-section="contact" class="mobile-nav-link flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Contact</span>
+            </a>
+          </nav>
+        </header>
+
+        <!-- Desktop fixed vertical right-side navigation rail -->
+        <aside
+          aria-label="Site navigation"
+          class="hidden md:flex fixed top-0 right-0 bottom-0 w-48 lg:w-52 z-40 flex-col justify-between px-5 py-7 border-l border-slate-200/70 dark:border-white/10 bg-white/72 dark:bg-[#050812]/65 backdrop-blur-md"
+        >
+          <a
+            href="#home"
+            data-section="home"
+            class="nav-brand-link font-display text-lg font-extrabold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF] rounded"
+          >
+            <span class="brand-wordmark">SHREYASH</span><span class="text-blue-600 dark:text-[#78B9FF]">.</span>
+          </a>
+
+          <nav aria-label="Primary" class="flex flex-col gap-1.5 my-auto">
+            <a
+              href="#home"
+              data-section="home"
+              aria-current="location"
+              class="desktop-nav-link is-active group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>Home</span>
+            </a>
+
+            <a
+              href="#about"
+              data-section="about"
+              class="desktop-nav-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>About</span>
+            </a>
+
+            <a
+              href="#education"
+              data-section="education"
+              class="desktop-nav-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              <span>Education</span>
+            </a>
+
+            <a
+              href="#skills"
+              data-section="skills"
+              class="desktop-nav-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              <span>Skills</span>
+            </a>
+
+            <a
+              href="#projects"
+              data-section="projects"
+              class="desktop-nav-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><path d="M18 19c-2.8 0-5-2.2-5-5v8"/><circle cx="20" cy="19" r="2"/></svg>
+              <span>Projects</span>
+            </a>
+
+            <a
+              href="#contact"
+              data-section="contact"
+              class="desktop-nav-link group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="nav-icon w-4 h-4 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Contact</span>
+            </a>
+
+            <div class="my-2 border-t border-slate-200/70 dark:border-white/8"></div>
+
+            <a
+              href="#education"
+              data-section="education"
+              class="desktop-nav-resume flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.05] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <svg class="w-4 h-4 shrink-0 text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              <span>Resume</span>
+            </a>
+          </nav>
+
+          <div class="pt-5 border-t border-slate-200/70 dark:border-white/8 space-y-2.5">
+            <button
+              id="desktop-edit-profile-btn"
+              type="button"
+              class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-blue-200/90 dark:border-[#2C3A5C] bg-blue-50/85 dark:bg-[#131C32] text-xs font-semibold text-blue-700 dark:text-[#7BB8FF] hover:border-blue-400 dark:hover:border-[#78B9FF] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <span>Edit Profile</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+            </button>
+
+            <button
+              id="desktop-theme-toggle"
+              type="button"
+              aria-label="Switch to light mode"
+              aria-pressed="true"
+              class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-[#232B40] bg-white/80 dark:bg-[#101625] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400/60 dark:hover:border-[#78B9FF]/60 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]"
+            >
+              <span class="theme-label">Light mode</span>
+              <svg class="icon-sun w-3.5 h-3.5 text-[#7BB8FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg class="icon-moon w-3.5 h-3.5 text-blue-600 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+
+            <a
+              id="back-to-top-desktop"
+              href="#home"
+              class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors whitespace-nowrap"
+            >
+              <span>Back to top</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main Content + Footer -->
+        <div class="flex-1 flex flex-col md:pr-48 lg:pr-52 print:pr-0">
+          <main class="flex-1">
+            <!-- HERO SECTION -->
+            <section id="home" class="relative overflow-hidden">
+              <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                  <div class="lg:col-span-7 space-y-6">
+                    <p id="hero-kicker" class="font-display text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-blue-600 dark:text-[#7BB8FF]">
+                      COMPUTER SCIENCE &amp; ENGINEERING · 3RD YEAR
+                    </p>
+
+                    <h1
+                      class="font-display font-extrabold tracking-[-0.03em] leading-[1.03] text-slate-950 dark:text-white"
+                      style="font-size: clamp(2.85rem, 6vw, 4.75rem); text-wrap: balance;"
+                    >
+                      Hi, I&apos;m <span id="hero-title-name" class="accent-gradient-text">SHREYASH.</span>
+                    </h1>
+
+                    <p id="hero-tagline" class="hidden font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-white pt-1"></p>
+
+                    <p id="hero-bio" class="text-base sm:text-[17px] leading-[1.65] text-slate-600 dark:text-[#98A4BC] max-w-[46ch]">
+                      I am a student seeking to learn more things for my future career in software development.
+                    </p>
+                  </div>
+
+                  <!-- Right column: Signature SH monogram card -->
+                  <div class="lg:col-span-5 flex lg:justify-end">
+                    <div class="monogram-card-surface relative w-full max-w-[400px] aspect-[1/0.98] rounded-[28px] border border-slate-200 dark:border-[#232D46] shadow-xl shadow-slate-900/5 dark:shadow-black/40 overflow-hidden flex flex-col items-center justify-center p-8 text-center">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 400 390"
+                        class="absolute inset-0 w-full h-full pointer-events-none"
+                        fill="none"
+                      >
+                        <circle cx="360" cy="20" r="118" class="stroke-slate-300/60 dark:stroke-white/[0.05]" stroke-width="1" />
+                        <path d="M -20 330 Q 80 250 180 390" class="stroke-slate-300/60 dark:stroke-white/[0.05]" stroke-width="1" />
+                      </svg>
+
+                      <div class="relative z-10 mb-7">
+                        <div class="accent-gradient-bg w-36 h-36 sm:w-40 sm:h-40 rounded-full flex items-center justify-center shadow-[0_0_50px_rgba(116,185,255,0.22)]">
+                          <span id="hero-initials" class="font-display text-4xl sm:text-[42px] font-extrabold tracking-tight text-[#090C15]">
+                            SH
+                          </span>
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          class="absolute bottom-3 right-3 w-4 h-4 rounded-full bg-[#7BE3A6] ring-[4px] ring-white dark:ring-[#121828]"
+                        ></span>
+                      </div>
+
+                      <div class="relative z-10 space-y-1.5 mb-5">
+                        <p id="hero-learning-label" class="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-[#7BB8FF]">
+                          CURRENTLY LEARNING
+                        </p>
+                        <p id="hero-learning-title" class="font-display text-xl sm:text-[22px] font-bold text-slate-950 dark:text-white tracking-tight">
+                          Building with code
+                        </p>
+                      </div>
+
+                      <div id="hero-skills-pills" class="relative z-10 flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" data-skill="Python" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">Python</button>
+                        <button type="button" data-skill="C" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">C</button>
+                        <button type="button" data-skill="C++" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">C++</button>
+                        <button type="button" data-skill="HTML" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">HTML</button>
+                        <button type="button" data-skill="CSS" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">CSS</button>
+                        <button type="button" data-skill="JavaScript" class="hero-skill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-300/90 dark:border-[#303B56] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-blue-500 dark:hover:border-[#7BB8FF] hover:text-blue-700 dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap">JavaScript</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section
+              id="about"
+              class="border-t border-slate-200/80 dark:border-white/10 bg-white/40 dark:bg-[#060914]/38"
+            >
+              <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between gap-4">
+                      <p class="font-display text-xs font-semibold uppercase tracking-[0.15em] text-blue-600 dark:text-[#7BB8FF]">
+                        About
+                      </p>
+                      <button
+                        id="about-edit-btn"
+                        type="button"
+                        class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#252E45] bg-white/80 dark:bg-[#0F1525] text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors cursor-pointer"
+                      >
+                        <span>Edit Profile</span>
+                      </button>
+                    </div>
+                    <h2 id="about-heading" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                      Learning by building clean, useful software.
+                    </h2>
+                    <p id="about-college-paragraph" class="text-base leading-relaxed text-slate-600 dark:text-[#98A4BC] max-w-[58ch]">
+                      I am currently in my 3rd year of Computer Science and Engineering at PESITM, Shivamogga. I enjoy turning ideas into clean, responsive websites and practical tools while deepening my foundations in C, C++, Python, JavaScript, and problem solving.
+                    </p>
+                    <p id="about-availability-text" class="text-base leading-relaxed text-slate-600 dark:text-[#98A4BC] max-w-[58ch]">
+                      Open to internships, campus collaborations, and freelance web projects.
+                    </p>
+                  </div>
+
+                  <div id="about-highlights-list" class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#101626] divide-y divide-slate-200/80 dark:divide-white/8">
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Focus
+                      </span>
+                      <span class="text-sm font-medium text-slate-900 dark:text-slate-100 sm:text-right">
+                        Programming &amp; modern web development
+                      </span>
+                    </div>
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Education
+                      </span>
+                      <span class="text-sm font-medium text-slate-900 dark:text-slate-100 sm:text-right">
+                        B.E. CSE (3rd Year), PESITM Shivamogga
+                      </span>
+                    </div>
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Languages
+                      </span>
+                      <span class="text-sm font-medium text-slate-900 dark:text-slate-100 sm:text-right">
+                        C, C++, Python, JavaScript, HTML, CSS
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- EDUCATION & RESUME SECTION -->
+            <section
+              id="education"
+              class="border-t border-slate-200/80 dark:border-white/10 bg-white/35 dark:bg-[#050812]/35"
+            >
+              <!-- Screen UI -->
+              <div class="no-print max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                  <div class="space-y-3 max-w-xl">
+                    <p class="font-display text-xs font-semibold uppercase tracking-[0.15em] text-blue-600 dark:text-[#7BB8FF]">
+                      Education &amp; Resume
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                      Academic background &amp; CV
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-[#98A4BC]">
+                      Full resume with education, skills, projects, and academic experience — ready to download or print as a PDF.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                      id="download-pdf-btn"
+                      type="button"
+                      class="accent-gradient-bg inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl text-[#090C15] hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                      <span>Download PDF</span>
+                    </button>
+                    <button
+                      id="print-pdf-btn"
+                      type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#252E45] bg-white dark:bg-[#0F1525] text-slate-900 dark:text-white hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+                      <span>Print PDF</span>
+                    </button>
+                    <button
+                      id="resume-edit-btn"
+                      type="button"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#252E45] bg-white dark:bg-[#0F1525] text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Edit CV</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tabs -->
+                <div
+                  role="tablist"
+                  aria-label="Education and resume sections"
+                  class="inline-flex items-center gap-1 p-1 mb-10 rounded-xl bg-slate-100 dark:bg-[#101626] border border-slate-200 dark:border-[#1E273D]"
+                >
+                  <button
+                    role="tab"
+                    type="button"
+                    aria-selected="true"
+                    data-resume-tab="education"
+                    class="resume-tab-btn tab-btn is-active px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Education
+                  </button>
+                  <button
+                    role="tab"
+                    type="button"
+                    aria-selected="false"
+                    data-resume-tab="experience"
+                    class="resume-tab-btn tab-btn px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Experience
+                  </button>
+                  <button
+                    role="tab"
+                    type="button"
+                    aria-selected="false"
+                    data-resume-tab="capabilities"
+                    class="resume-tab-btn tab-btn px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Summary
+                  </button>
+                </div>
+
+                <!-- Education Tab Panel -->
+                <div id="resume-panel-education" class="resume-tab-panel space-y-5">
+                  <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                      <div class="space-y-1">
+                        <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">
+                          B.E. in Computer Science &amp; Engineering
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC]">
+                          <span class="font-medium text-slate-900 dark:text-slate-100">
+                            PES Institute of Technology and Management (PESITM)
+                          </span>
+                          <span class="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span>Shivamogga, Karnataka</span>
+                        </p>
+                      </div>
+                      <span class="text-xs font-mono tabular-nums text-blue-600 dark:text-[#7BB8FF] shrink-0">
+                        2024 — 2028 (Expected) · 3rd Year · Current
+                      </span>
+                    </div>
+
+                    <p class="text-sm leading-relaxed text-slate-600 dark:text-[#98A4BC] max-w-[70ch]">
+                      Building strong fundamentals in software engineering, data structures, operating systems, database management, and modern web development.
+                    </p>
+
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-xs font-mono text-slate-500 dark:text-slate-400">
+                      Data Structures &amp; Algorithms · Object-Oriented Programming · Database Management Systems · Operating Systems · Computer Networks · Web Technologies
+                    </p>
+                  </div>
+
+                  <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                      <div class="space-y-1">
+                        <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">
+                          Pre-University Course (PUC — Science, PCMB)
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC]">
+                          <span class="font-medium text-slate-900 dark:text-slate-100">
+                            Karnataka Pre-University Board
+                          </span>
+                          <span class="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span>Shivamogga, Karnataka</span>
+                        </p>
+                      </div>
+                      <span class="text-xs font-mono tabular-nums text-blue-600 dark:text-[#7BB8FF] shrink-0">
+                        2022 — 2024
+                      </span>
+                    </div>
+
+                    <p class="text-sm leading-relaxed text-slate-600 dark:text-[#98A4BC] max-w-[70ch]">
+                      Focused on Physics, Chemistry, Mathematics, and Biology, developing strong analytical thinking and scientific problem solving.
+                    </p>
+
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-xs font-mono text-slate-500 dark:text-slate-400">
+                      Physics · Chemistry · Mathematics · Biology
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Experience Tab Panel -->
+                <div
+                  id="resume-panel-experience"
+                  class="resume-tab-panel hidden divide-y divide-slate-200/80 dark:divide-white/8 border-t border-b border-slate-200/80 dark:border-white/8"
+                >
+                  <div class="accordion-item is-open py-7">
+                    <button
+                      type="button"
+                      aria-expanded="true"
+                      class="accordion-trigger w-full text-left flex flex-col md:flex-row md:items-start justify-between gap-4 cursor-pointer group"
+                    >
+                      <div class="space-y-1.5 flex-1">
+                        <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-[#7BB8FF] transition-colors">
+                          Independent Web Developer &amp; Student Builder
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC]">
+                          <span class="font-medium text-slate-900 dark:text-slate-100">
+                            Self-Directed Projects
+                          </span>
+                          <span class="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span>Shivamogga, India</span>
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC] max-w-[68ch] pt-1 leading-relaxed">
+                          Designing and coding responsive portfolio sites, study utilities, and interactive UI experiments to strengthen full-stack engineering skills.
+                        </p>
+                      </div>
+                      <div class="flex items-center gap-3 shrink-0 md:pt-1">
+                        <span class="text-xs font-mono tabular-nums text-blue-600 dark:text-[#7BB8FF]">
+                          2025 — Present
+                        </span>
+                        <svg class="accordion-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </button>
+
+                    <div class="accordion-body mt-5 pt-5 border-t border-slate-100 dark:border-white/8 space-y-4">
+                      <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 max-w-[70ch]">
+                        <li class="leading-relaxed flex gap-3">
+                          <span class="text-blue-600 dark:text-[#7BB8FF] select-none shrink-0" aria-hidden="true">—</span>
+                          <span>Built this responsive portfolio featuring dark/light theming, SEO structured data, downloadable resume, and interactive project showcases.</span>
+                        </li>
+                        <li class="leading-relaxed flex gap-3">
+                          <span class="text-blue-600 dark:text-[#7BB8FF] select-none shrink-0" aria-hidden="true">—</span>
+                          <span>Created Python automation scripts and CLI planners to streamline semester lab assignments and DSA revision tracking.</span>
+                        </li>
+                        <li class="leading-relaxed flex gap-3">
+                          <span class="text-blue-600 dark:text-[#7BB8FF] select-none shrink-0" aria-hidden="true">—</span>
+                          <span>Practicing clean Git workflows, accessibility basics, and semantic HTML/CSS architecture on every project.</span>
+                        </li>
+                      </ul>
+                      <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        Python · HTML · CSS · JavaScript · jQuery
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item py-7">
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      class="accordion-trigger w-full text-left flex flex-col md:flex-row md:items-start justify-between gap-4 cursor-pointer group"
+                    >
+                      <div class="space-y-1.5 flex-1">
+                        <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-[#7BB8FF] transition-colors">
+                          Academic Team Member — CSE Mini-Projects
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC]">
+                          <span class="font-medium text-slate-900 dark:text-slate-100">
+                            PESITM, Shivamogga
+                          </span>
+                          <span class="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span>Shivamogga, India</span>
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-[#98A4BC] max-w-[68ch] pt-1 leading-relaxed">
+                          Collaborating with classmates on database labs, programming workshops, and responsive interface prototypes.
+                        </p>
+                      </div>
+                      <div class="flex items-center gap-3 shrink-0 md:pt-1">
+                        <span class="text-xs font-mono tabular-nums text-blue-600 dark:text-[#7BB8FF]">
+                          2024 — Present
+                        </span>
+                        <svg class="accordion-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </button>
+
+                    <div class="accordion-body hidden mt-5 pt-5 border-t border-slate-100 dark:border-white/8 space-y-4">
+                      <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 max-w-[70ch]">
+                        <li class="leading-relaxed flex gap-3">
+                          <span class="text-blue-600 dark:text-[#7BB8FF] select-none shrink-0" aria-hidden="true">—</span>
+                          <span>Implemented frontend views and client-side search logic for student notes index prototypes.</span>
+                        </li>
+                        <li class="leading-relaxed flex gap-3">
+                          <span class="text-blue-600 dark:text-[#7BB8FF] select-none shrink-0" aria-hidden="true">—</span>
+                          <span>Consistently practiced debugging, algorithm tracing, and clear documentation across semester assignments.</span>
+                        </li>
+                      </ul>
+                      <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        Python · HTML · CSS · SQL
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Summary / Capabilities Tab Panel -->
+                <div id="resume-panel-capabilities" class="resume-tab-panel hidden">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="p-6 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="space-y-1.5">
+                      <h3 class="font-display text-lg font-semibold text-slate-950 dark:text-white">
+                        01. Core Languages &amp; Web
+                      </h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Daily foundation for building structured pages, logic, and problem-solving scripts.
+                      </p>
+                    </div>
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      C · C++ · Python · HTML5 · CSS3 · JavaScript (ES6+)
+                    </p>
+                  </div>
+
+                  <div class="p-6 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="space-y-1.5">
+                      <h3 class="font-display text-lg font-semibold text-slate-950 dark:text-white">
+                        02. Modern Tooling &amp; UI
+                      </h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Growing workflow for interactive web apps, jQuery utilities, and dual-theme visual systems.
+                      </p>
+                    </div>
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      jQuery · Tailwind CSS · Responsive Design · Git &amp; GitHub · UI Accessibility
+                    </p>
+                  </div>
+
+                  <div class="p-6 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="space-y-1.5">
+                      <h3 class="font-display text-lg font-semibold text-slate-950 dark:text-white">
+                        03. Computer Science Foundations
+                      </h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Core engineering topics studied through 3rd-year coursework and practice.
+                      </p>
+                    </div>
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      Data Structures &amp; Algorithms · OOP Concepts · DBMS &amp; MySQL · Operating Systems
+                    </p>
+                  </div>
+
+                  <div class="p-6 rounded-2xl border border-slate-200 dark:border-[#1E273D] bg-white dark:bg-[#0E1321] space-y-4">
+                    <div class="space-y-1.5">
+                      <h3 class="font-display text-lg font-semibold text-slate-950 dark:text-white">
+                        04. Quality &amp; Discoverability
+                      </h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Practical attention to speed, search visibility, and clean maintainability.
+                      </p>
+                    </div>
+                    <p class="pt-4 border-t border-slate-100 dark:border-white/8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      Semantic Markup · SEO &amp; OpenGraph · Schema.org JSON-LD · Automated Unit Testing
+                    </p>
+                  </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Print-only A4 PDF Resume sheet -->
+              <article
+                id="printable-resume"
+                class="hidden print:block text-slate-900 bg-white max-w-[190mm] mx-auto px-4 py-4 space-y-5 text-[11px] leading-relaxed"
+              >
+                <header class="border-b-2 border-blue-600 pb-3 space-y-1">
+                  <h1 class="text-2xl font-bold tracking-tight text-slate-950">SHREYASH</h1>
+                  <p class="text-xs font-medium text-slate-700">
+                    Computer Science &amp; Engineering Student (3rd Year) · PESITM, Shivamogga
+                  </p>
+                  <p class="text-[10px] text-slate-600">
+                    Shivamogga, Karnataka, India  |  shreyumurthy07@gmail.com  |  github.com/shreyumurthy07-svg  |  linkedin.com/in/shreyash
+                  </p>
+                </header>
+
+                <section class="space-y-1">
+                  <h2 class="text-[10px] font-bold uppercase tracking-widest text-blue-700 border-b border-slate-300 pb-0.5">
+                    Profile Summary
+                  </h2>
+                  <p class="text-slate-700">
+                    I am a student seeking to learn more things for my future career in software development. Open to internships, campus collaborations, and freelance web projects.
+                  </p>
+                </section>
+
+                <section class="space-y-2.5">
+                  <h2 class="text-[10px] font-bold uppercase tracking-widest text-blue-700 border-b border-slate-300 pb-0.5">
+                    Education
+                  </h2>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">B.E. in Computer Science &amp; Engineering</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">2024 — 2028 (Expected) · 3rd Year · Current</p>
+                    </div>
+                    <p class="italic text-slate-600">PES Institute of Technology and Management (PESITM) · Shivamogga, Karnataka</p>
+                    <p class="text-slate-700">Building strong fundamentals in software engineering, data structures, operating systems, database management, and modern web development.</p>
+                    <p class="text-[10px] text-slate-600">Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Web Technologies</p>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Pre-University Course (PUC — Science, PCMB)</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">2022 — 2024</p>
+                    </div>
+                    <p class="italic text-slate-600">Karnataka Pre-University Board · Shivamogga, Karnataka</p>
+                    <p class="text-slate-700">Focused on Physics, Chemistry, Mathematics, and Biology, developing strong analytical thinking and scientific problem solving.</p>
+                    <p class="text-[10px] text-slate-600">Coursework: Physics, Chemistry, Mathematics, Biology</p>
+                  </div>
+                </section>
+
+                <section class="space-y-1">
+                  <h2 class="text-[10px] font-bold uppercase tracking-widest text-blue-700 border-b border-slate-300 pb-0.5">
+                    Technical Skills
+                  </h2>
+                  <p><span class="font-semibold text-slate-950">Core Languages &amp; Web: </span>Python, C, C++, HTML, CSS, JavaScript</p>
+                  <p><span class="font-semibold text-slate-950">Currently Building With &amp; Expanding: </span>DSA, Python, MySQL</p>
+                  <p class="text-slate-700"><span class="font-semibold text-slate-900">Core Languages &amp; Web: </span>C, C++, Python, HTML5, CSS3, JavaScript (ES6+)</p>
+                  <p class="text-slate-700"><span class="font-semibold text-slate-900">Modern Tooling &amp; UI: </span>jQuery, Tailwind CSS, Responsive Design, Git &amp; GitHub, UI Accessibility</p>
+                  <p class="text-slate-700"><span class="font-semibold text-slate-900">Computer Science Foundations: </span>Data Structures &amp; Algorithms, OOP Concepts, DBMS &amp; MySQL, Operating Systems</p>
+                  <p class="text-slate-700"><span class="font-semibold text-slate-900">Quality &amp; Discoverability: </span>Semantic Markup, SEO &amp; OpenGraph, Schema.org JSON-LD, Automated Unit Testing</p>
+                </section>
+
+                <section class="space-y-2.5">
+                  <h2 class="text-[10px] font-bold uppercase tracking-widest text-blue-700 border-b border-slate-300 pb-0.5">
+                    Projects
+                  </h2>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Krushi</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">Web Dev · 2026</p>
+                    </div>
+                    <p class="text-slate-700">A practical smart-farming web platform designed to support growers with soil-aware crop suggestions, seasonal weather guidance, market price tracking, and simple resource planning in an accessible interface.</p>
+                    <p class="text-[10px] italic text-slate-600">Tech Stack: HTML, CSS, JavaScript, Python, MySQL</p>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Hospital Management</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">UI / Systems · 2025</p>
+                    </div>
+                    <p class="text-slate-700">A structured hospital administration system built to manage patient intake, doctor appointments, room availability, prescriptions, and discharge billing from one reliable console.</p>
+                    <p class="text-[10px] italic text-slate-600">Tech Stack: C++, MySQL, HTML, CSS</p>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">AI vs AI Agent</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">Python · 2026</p>
+                    </div>
+                    <p class="text-slate-700">An interactive simulation where two autonomous AI agents compete under shared rules, logging every decision step, heuristic score, and win-rate comparison across repeated matches.</p>
+                    <p class="text-[10px] italic text-slate-600">Tech Stack: Python, DSA, JavaScript</p>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Student Management</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">Web Dev · 2025</p>
+                    </div>
+                    <p class="text-slate-700">A streamlined academic records application for adding, updating, searching, and summarizing student profiles, daily attendance percentages, and semester marks with reliable validation.</p>
+                    <p class="text-[10px] italic text-slate-600">Tech Stack: Python, MySQL, HTML, CSS, JavaScript</p>
+                  </div>
+                </section>
+
+                <section class="space-y-2.5">
+                  <h2 class="text-[10px] font-bold uppercase tracking-widest text-blue-700 border-b border-slate-300 pb-0.5">
+                    Experience &amp; Campus Work
+                  </h2>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Independent Web Developer &amp; Student Builder</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">2025 — Present</p>
+                    </div>
+                    <p class="italic text-slate-600">Self-Directed Projects · Shivamogga, India</p>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-700">
+                      <li>Built this responsive portfolio featuring dark/light theming, SEO structured data, downloadable resume, and interactive project showcases.</li>
+                      <li>Created Python automation scripts and CLI planners to streamline semester lab assignments and DSA revision tracking.</li>
+                      <li>Practicing clean Git workflows, accessibility basics, and semantic HTML/CSS architecture on every project.</li>
+                    </ul>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="font-bold text-slate-950">Academic Team Member — CSE Mini-Projects</p>
+                      <p class="text-[10px] text-slate-600 shrink-0">2024 — Present</p>
+                    </div>
+                    <p class="italic text-slate-600">PESITM, Shivamogga · Shivamogga, India</p>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-700">
+                      <li>Implemented frontend views and client-side search logic for student notes index prototypes.</li>
+                      <li>Consistently practiced debugging, algorithm tracing, and clear documentation across semester assignments.</li>
+                    </ul>
+                  </div>
+                </section>
+              </article>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section id="skills" class="border-t border-slate-200/80 dark:border-white/8">
+              <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div class="space-y-3 max-w-xl">
+                    <p class="font-display text-xs font-semibold uppercase tracking-[0.15em] text-blue-600 dark:text-[#7BB8FF]">
+                      Skills
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                      Core stack &amp; current focus
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-[#98A4BC]">
+                      Six foundational languages and web technologies used daily alongside the topics I am actively expanding.
+                    </p>
+                  </div>
+                  <button
+                    id="skills-edit-btn"
+                    type="button"
+                    class="no-print self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-300 dark:border-[#252E45] bg-white dark:bg-[#0F1525] text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Edit Skills</span>
+                  </button>
+                </div>
+
+                <!-- Core Skills Grid -->
+                <div id="core-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <button type="button" data-skill-name="Python" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">01</span>
+                        <span class="text-slate-500 dark:text-slate-400">Primary Language</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">Python</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Writing clean scripts, solving data structures &amp; algorithms problems, and building small automation utilities.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      Problem solving, mini-projects &amp; scripting
+                    </p>
+                  </button>
+
+                  <button type="button" data-skill-name="C" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">02</span>
+                        <span class="text-slate-500 dark:text-slate-400">Core Language</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">C</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Building strong programming foundations with pointers, memory concepts, arrays, and structured procedural logic.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      Data structures labs &amp; systems fundamentals
+                    </p>
+                  </button>
+
+                  <button type="button" data-skill-name="C++" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">03</span>
+                        <span class="text-slate-500 dark:text-slate-400">Core Language</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">C++</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Applying object-oriented programming, STL containers, and efficient algorithms for structured problem solving.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      OOP coursework &amp; coding practice
+                    </p>
+                  </button>
+
+                  <button type="button" data-skill-name="HTML" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">04</span>
+                        <span class="text-slate-500 dark:text-slate-400">Semantic Markup</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">HTML</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Structuring accessible, SEO-friendly pages with proper landmarks, headings, forms, and metadata.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      Portfolio site &amp; academic web labs
+                    </p>
+                  </button>
+
+                  <button type="button" data-skill-name="CSS" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">05</span>
+                        <span class="text-slate-500 dark:text-slate-400">Responsive Layout</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">CSS</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Crafting modern minimalist interfaces using Flexbox, Grid, custom properties, transitions, and dual-theme styling.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      Dark/light themes &amp; mobile-first layouts
+                    </p>
+                  </button>
+
+                  <button type="button" data-skill-name="JavaScript" aria-pressed="false" class="skill-card text-left p-6 rounded-2xl border transition-colors duration-150 flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78B9FF]">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-blue-600 dark:text-[#7BB8FF] tabular-nums">06</span>
+                        <span class="text-slate-500 dark:text-slate-400">Interactive Logic</span>
+                      </div>
+                      <h3 class="font-display text-xl font-bold text-slate-950 dark:text-white">JavaScript</h3>
+                      <p class="text-sm text-slate-600 dark:text-[#98A4BC] leading-relaxed">
+                        Adding client-side interactivity, DOM updates, form validation, local storage persistence, and smooth UI flows.
+                      </p>
+                    </div>
+                    <p class="pt-3 border-t border-slate-100 dark:border-white/8 text-xs text-slate-500 dark:text-slate-400">
+                      Interactive blog, filters &amp; calculators
+                    </p>
+                  </button>
+                </div>
+
+                <!-- Learning Next Row -->
+                <div class="pt-6 border-t border-slate-200/80 dark:border-white/8 space-y-5">
+                  <h3 class="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                    Currently building with &amp; expanding
+                  </h3>
+                  <div id="next-skills-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="p-5 rounded-xl border border-slate-200/90 dark:border-[#1E273D] bg-white/70 dark:bg-[#0D1220] space-y-1.5">
+                      <p class="font-display text-base font-semibold text-slate-900 dark:text-white">DSA</p>
+                      <p class="text-xs leading-relaxed text-slate-600 dark:text-[#98A4BC]">
+                        Practicing arrays, linked lists, stacks, queues, trees, graphs, recursion, and dynamic programming patterns systematically.
+                      </p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-slate-200/90 dark:border-[#1E273D] bg-white/70 dark:bg-[#0D1220] space-y-1.5">
+                      <p class="font-display text-base font-semibold text-slate-900 dark:text-white">Python</p>
+                      <p class="text-xs leading-relaxed text-slate-600 dark:text-[#98A4BC]">
+                        Deepening scripting, automation utilities, clean modular functions, and algorithmic problem solving in Python.
+                      </p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-slate-200/90 dark:border-[#1E273D] bg-white/70 dark:bg-[#0D1220] space-y-1.5">
+                      <p class="font-display text-base font-semibold text-slate-900 dark:text-white">MySQL</p>
+                      <p class="text-xs leading-relaxed text-slate-600 dark:text-[#98A4BC]">
+                        Designing normalized relational schemas, writing joins, subqueries, and indexing queries for coursework and projects.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- PROJECTS SECTION -->
+            <section
+              id="projects"
+              class="border-t border-slate-200/80 dark:border-white/10 bg-white/35 dark:bg-[#050812]/35"
+            >
+              <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                  <div class="space-y-3 max-w-xl">
+                    <p class="font-display text-xs font-semibold uppercase tracking-[0.15em] text-blue-600 dark:text-[#7BB8FF]">
+                      Projects
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                      Featured work &amp; experiments
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-[#98A4BC]">
+                      Practical web applications, Python tools, and student interface builds focused on clean code and usability.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3 self-start md:self-auto max-w-full">
+                    <div
+                      id="project-filter-tabs"
+                      role="tablist"
+                      aria-label="Filter projects by category"
+                      class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#101626] border border-slate-200 dark:border-[#1E273D] overflow-x-auto max-w-full"
+                    >
+                      <button role="tab" type="button" aria-selected="true" data-category="All" class="project-tab-btn tab-btn is-active px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer">All</button>
+                      <button role="tab" type="button" aria-selected="false" data-category="Web Dev" class="project-tab-btn tab-btn px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer">Web Dev</button>
+                      <button role="tab" type="button" aria-selected="false" data-category="Python" class="project-tab-btn tab-btn px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer">Python</button>
+                      <button role="tab" type="button" aria-selected="false" data-category="UI / Systems" class="project-tab-btn tab-btn px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer">UI / Systems</button>
+                    </div>
+
+                    <button
+                      id="projects-edit-btn"
+                      type="button"
+                      class="no-print accent-gradient-bg inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#090C15] hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap"
+                    >
+                      <span>+ Add / Edit Project</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6"></div>
+              </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section
+              id="contact"
+              class="border-t border-slate-200/80 dark:border-white/10 bg-white/40 dark:bg-[#060914]/38"
+            >
+              <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                  <div class="lg:col-span-6 space-y-6">
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between gap-4">
+                        <p class="font-display text-xs font-semibold uppercase tracking-[0.15em] text-blue-600 dark:text-[#7BB8FF]">
+                          Contact
+                        </p>
+                        <button
+                          id="contact-edit-btn"
+                          type="button"
+                          class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#252E45] bg-white/80 dark:bg-[#0F1525] text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors cursor-pointer"
+                        >
+                          <span>Edit Contact</span>
+                        </button>
+                      </div>
+                      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+                        Let&apos;s connect &amp; build together
+                      </h2>
+                      <p class="text-sm sm:text-base text-slate-600 dark:text-[#98A4BC] leading-relaxed max-w-[50ch]">
+                        Reach out about internships, college project collaborations, web development ideas, or just to say hello.
+                      </p>
+                    </div>
+
+                    <div class="space-y-4 pt-6 border-t border-slate-200/80 dark:border-white/8">
+                      <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <svg class="w-4 h-4 text-blue-600 dark:text-[#7BB8FF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                          <a
+                            id="contact-email-link"
+                            href="mailto:shreyumurthy07@gmail.com"
+                            class="text-sm font-medium text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-[#7BB8FF] transition-colors truncate"
+                          >
+                            shreyumurthy07@gmail.com
+                          </a>
+                        </div>
+                        <button
+                          id="copy-email-btn"
+                          type="button"
+                          aria-label="Copy email address"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#252E45] bg-white dark:bg-[#0E1321] text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-[#7BB8FF] transition-colors shrink-0 cursor-pointer"
+                        >
+                          <span class="copy-default">
+                            <span class="inline-flex items-center gap-1.5">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                              <span>Copy</span>
+                            </span>
+                          </span>
+                          <span class="copy-done hidden">
+                            <span class="inline-flex items-center gap-1.5">
+                              <svg class="w-3.5 h-3.5 text-blue-600 dark:text-[#7BB8FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                              <span>Copied</span>
+                            </span>
+                          </span>
+                        </button>
+                      </div>
+
+                      <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-[#98A4BC]">
+                        <svg class="w-4 h-4 text-blue-600 dark:text-[#7BB8FF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>
+                          <span id="contact-location-text">Shivamogga, Karnataka, India</span>
+                          <span class="mx-2 text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+                          <span id="contact-timezone-text" class="font-mono text-xs">IST (UTC+5:30)</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0E1321] border border-slate-200 dark:border-[#1E273D] space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-blue-600 dark:text-[#7BB8FF]">
+                      Profiles &amp; links
+                    </p>
+                    <ul id="contact-socials-list" class="divide-y divide-slate-200/70 dark:divide-white/8">
+                      <li>
+                        <a
+                          href="https://github.com/shreyumurthy07-svg"
+                          target="_blank"
+                          rel="noreferrer"
+                          class="py-4 flex items-center justify-between gap-4 text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-[#7BB8FF] transition-colors group"
+                        >
+                          <span class="font-medium shrink-0">GitHub</span>
+                          <span class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-[#7BB8FF] min-w-0">
+                            <span class="truncate">github.com/shreyumurthy07-svg</span>
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://linkedin.com"
+                          target="_blank"
+                          rel="noreferrer"
+                          class="py-4 flex items-center justify-between gap-4 text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-[#7BB8FF] transition-colors group"
+                        >
+                          <span class="font-medium shrink-0">LinkedIn</span>
+                          <span class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-[#7BB8FF] min-w-0">
+                            <span class="truncate">linkedin.com/in/shreyash</span>
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="mailto:shreyumurthy07@gmail.com"
+                          class="py-4 flex items-center justify-between gap-4 text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-[#7BB8FF] transition-colors group"
+                        >
+                          <span class="font-medium shrink-0">Email</span>
+                          <span class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-[#7BB8FF] min-w-0">
+                            <span class="truncate">shreyumurthy07@gmail.com</span>
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                          </span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <!-- FOOTER -->
+          <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/55 dark:bg-[#04060D]/70 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight">
+                  <span class="brand-wordmark">SHREYASH</span><span class="text-blue-600 dark:text-[#78B9FF]">.</span>
+                </span>
+                <span class="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                <span>© 2026 <span id="footer-copyright-name">SHREYASH</span></span>
+                <span class="mx-2 text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                <span id="footer-college-name">PESITM, Shivamogga</span>
+              </p>
+
+              <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-400">
+                <a href="#about" class="hover:text-slate-950 dark:hover:text-white transition-colors">About</a>
+                <a href="#education" class="hover:text-slate-950 dark:hover:text-white transition-colors">Education</a>
+                <a href="#skills" class="hover:text-slate-950 dark:hover:text-white transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-slate-950 dark:hover:text-white transition-colors">Projects</a>
+                <a
+                  href="#home"
+                  aria-label="Back to top"
+                  class="inline-flex items-center gap-1 text-blue-600 dark:text-[#7BB8FF] hover:opacity-85 transition-opacity"
+                >
+                  <span>Top</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- PROJECT DETAIL MODAL -->
+      <div
+        id="project-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs"
+      >
+        <div
+          id="project-modal-card"
+          class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FAFAFA] dark:bg-[#0E1014] border border-zinc-200 dark:border-zinc-800 shadow-2xl"
+        >
+          <!-- Top bar -->
+          <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#FAFAFA]/95 dark:bg-[#0E1014]/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800">
+            <p id="project-modal-meta" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums"></p>
+            <button
+              id="project-modal-close"
+              type="button"
+              aria-label="Close project details"
+              class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Media header -->
+          <div id="project-modal-media" class="aspect-[16/9] max-h-[280px] sm:max-h-[330px] w-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden"></div>
+
+          <!-- Content body -->
+          <div class="p-6 sm:p-10 space-y-8">
+            <div class="space-y-3">
+              <h2
+                id="project-modal-title"
+                class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
+              ></h2>
+              <p id="project-modal-summary" class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-[65ch]"></p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                Role: <span id="project-modal-role" class="text-zinc-800 dark:text-zinc-200 font-medium"></span>
+              </p>
+            </div>
+
+            <!-- Outcomes strip -->
+            <div id="project-modal-outcomes" class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-zinc-200/80 dark:border-zinc-800"></div>
+
+            <!-- Challenge & Architecture -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <h3 class="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
+                  Problem &amp; Constraints
+                </h3>
+                <p id="project-modal-challenge" class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50">
+                  System Architecture
+                </h3>
+                <p id="project-modal-architecture" class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"></p>
+              </div>
+            </div>
+
+            <!-- Tech stack -->
+            <div class="space-y-2">
+              <h3 class="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                Core Stack
+              </h3>
+              <p id="project-modal-stack" class="text-sm text-zinc-600 dark:text-zinc-400 font-mono"></p>
+            </div>
+
+            <!-- Actions & cycling -->
+            <div class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  id="project-modal-live"
+                  href="#projects"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white transition-colors"
+                >
+                  <span>Live preview</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+                <a
+                  id="project-modal-repo"
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span>Source notes</span>
+                </a>
+                <button
+                  id="project-modal-edit-btn"
+                  type="button"
+                  class="no-print inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium rounded-lg border border-blue-300 dark:border-[#304066] text-blue-700 dark:text-[#7BB8FF] hover:bg-blue-50 dark:hover:bg-[#131C32] transition-colors cursor-pointer"
+                >
+                  <span>Edit this project</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  id="project-modal-prev"
+                  type="button"
+                  aria-label="Previous project"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                  <span>Previous</span>
+                </button>
+                <button
+                  id="project-modal-next"
+                  type="button"
+                  aria-label="Next project"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                >
+                  <span>Next</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELF-EDIT PROFILE & PORTFOLIO STUDIO MODAL -->
+      <div
+        id="profile-editor-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-editor-title"
+        class="no-print fixed inset-0 z-50 items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-xs"
+      >
+        <div
+          id="profile-editor-card"
+          class="relative w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden rounded-2xl bg-[#F8FAFC] dark:bg-[#0B0F1A] border border-slate-200 dark:border-[#232D46] shadow-2xl"
+        >
+          <!-- Sticky Top Bar -->
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-white/95 dark:bg-[#0E1321]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+            <div class="space-y-0.5">
+              <h2 id="profile-editor-title" class="font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-white">
+                Edit Your Profile &amp; Portfolio
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Customize your bio, skills, projects, resume, and contact details — saved automatically in your browser.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <span
+                id="editor-save-status"
+                class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60"
+              >
+                All changes saved
+              </span>
+              <button
+                id="profile-editor-close"
+                type="button"
+                aria-label="Close profile editor"
+                class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-[#252E45] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#172036] transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editor Tabs -->
+          <div class="shrink-0 px-5 sm:px-7 py-3 bg-slate-100/80 dark:bg-[#0E1424] border-b border-slate-200 dark:border-white/10 overflow-x-auto">
+            <div role="tablist" aria-label="Profile editor sections" class="inline-flex items-center gap-1.5 min-w-max">
+              <button type="button" role="tab" aria-selected="true" data-editor-tab="profile" class="editor-tab-btn tab-btn is-active px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Profile &amp; About</button>
+              <button type="button" role="tab" aria-selected="false" data-editor-tab="projects" class="editor-tab-btn tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Projects</button>
+              <button type="button" role="tab" aria-selected="false" data-editor-tab="skills" class="editor-tab-btn tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Skills</button>
+              <button type="button" role="tab" aria-selected="false" data-editor-tab="education" class="editor-tab-btn tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Education &amp; CV</button>
+              <button type="button" role="tab" aria-selected="false" data-editor-tab="contact" class="editor-tab-btn tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Contact &amp; Links</button>
+              <button type="button" role="tab" aria-selected="false" data-editor-tab="backup" class="editor-tab-btn tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap">Export / Reset</button>
+            </div>
+          </div>
+
+          <!-- Scrollable Editor Body -->
+          <div id="profile-editor-body" class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+            <div id="editor-panel-profile" class="editor-panel space-y-6"></div>
+            <div id="editor-panel-projects" class="editor-panel hidden space-y-6"></div>
+            <div id="editor-panel-skills" class="editor-panel hidden space-y-6"></div>
+            <div id="editor-panel-education" class="editor-panel hidden space-y-6"></div>
+            <div id="editor-panel-contact" class="editor-panel hidden space-y-6"></div>
+            <div id="editor-panel-backup" class="editor-panel hidden space-y-6"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
